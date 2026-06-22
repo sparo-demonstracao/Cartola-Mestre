@@ -1,0 +1,24 @@
+# Dependências do Cartola Mestre
+# Instale com:  pip install -r requirements.txt
+
+# Servidor web (backend)
+fastapi==0.135.1
+uvicorn==0.42.0
+
+# Cliente HTTP assíncrono (APIs do Cartola, The Odds, TheSportsDB)
+httpx==0.28.1
+
+# Leitura do arquivo .env
+python-dotenv==1.2.2
+
+# Validação de dados / modelos
+pydantic==2.12.5
+
+# YouTube Data API v3
+google-api-python-client==2.193.0
+
+# Integração com o NotebookLM via MCP
+notebooklm-mcp-server==0.1.15
+
+# Conexão com o Chrome (download dos slide decks via CDP)
+websocket-client==1.9.0

@@ -1,0 +1,39 @@
+# ─── Segredos / Variáveis de ambiente ───────────────────────────────
+# NUNCA versione o .env real (contém suas chaves de API).
+# Use o .env.example como modelo.
+.env
+.env.local
+*.env
+
+# ─── Ambiente virtual Python ────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ─── Cache / artefatos do Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ─── Logs e temporários ─────────────────────────────────────────────
+*.log
+.tmp/
+tmp/
+
+# ─── Arquivos gerados em runtime ────────────────────────────────────
+# Slide decks / PDFs baixados pelo NotebookLM
+public/downloads/
+
+# ─── Configurações locais de ferramentas de IA ──────────────────────
+# settings.local.json guarda permissões/caminhos da SUA máquina.
+.claude/settings.local.json
+
+# ─── Sistema operacional ────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ─── Atalhos gerados localmente ─────────────────────────────────────
+*.lnk

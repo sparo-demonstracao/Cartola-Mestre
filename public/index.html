@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartola Mestre - Consenso IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>CARTOLA <span>MESTRE</span></h1>
+        </div>
+        <div class="header-controls">
+            <div class="rodada-selector-wrap">
+                <span class="rodada-label" id="mercado-status-label">⚽ ALVO DA BUSCA</span>
+                <div id="rodada-badge" class="rodada-badge">Rodada --</div>
+            </div>
+            
+            <button id="btn-auth" class="btn-auth" style="background:var(--bg-card); color:var(--text); border:1px solid #444; padding:10px 16px; border-radius:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; transition: all 0.2s;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="btn-auth-text">RENOVAR LOGIN</span>
+            </button>
+            <button id="btn-relatorio" class="btn-relatorio" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke-width="2"
+                        stroke-linecap="round" />
+                    <polyline points="14 2 14 8 20 8" stroke-width="2" stroke-linecap="round" />
+                    <line x1="16" y1="13" x2="8" y2="13" stroke-width="2" stroke-linecap="round" />
+                    <line x1="16" y1="17" x2="8" y2="17" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                GERAR RELATÓRIO
+            </button>
+            <button id="btn-buscar" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+                    <path
+                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M12 6V12L16 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                BUSCAR ESCALAÇÃO IDEAL
+            </button>
+        </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="loader"></div>
+        <p id="loading-text">Lendo canais do YouTube...</p>
+        <span class="pulse-text">⏳ Isso pode levar até 3 minutos. Não feche a aba.</span>
+    </div>
+
+    <!-- TAB NAV -->
+    <nav class="tab-nav" id="tab-nav">
+        <button class="tab-btn active" data-tab="consenso">⚽ Consenso</button>
+        <button class="tab-btn" data-tab="influenciadores">📊 Por Influenciador</button>
+        <button class="tab-btn" data-tab="relatorio" id="tab-btn-relatorio" style="display:none;">📋 Relatório</button>
+        <button class="tab-btn" data-tab="confrontos" id="tab-btn-confrontos">🗓️ Confrontos</button>
+    </nav>
+
+    <!-- TAB: CONSENSO (campo + lista) -->
+    <main class="dashboard tab-content active" id="tab-consenso">
+
+        <section class="field-section">
+            <div class="football-field">
+                <div class="field-center-line"></div>
+                <div class="field-circle"></div>
+                <div class="field-box top-box"></div>
+                <div class="field-box bottom-box"></div>
+                <div id="pitch-players"></div>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2 id="consenso-title">O CONSENSO DA RODADA</h2>
+                <div class="formation-badge">4-3-3</div>
+            </div>
+            <div class="players-list-container">
+                <table class="players-table">
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>JOGADOR</th>
+                            <th>VOTOS</th>
+                            <th class="right">PREÇO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="players-table-body">
+                        <tr>
+                            <td colspan="4" class="empty-msg">Clique em BUSCAR no topo para começar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- TAB: INFLUENCIADORES -->
+    <main class="dashboard-infl tab-content" id="tab-influenciadores">
+        <div id="influenciadores-grid" class="influenciadores-grid">
+            <div class="empty-msg" style="padding: 60px; text-align:center; color: #555;">
+                Clique em BUSCAR no topo para começar.
+            </div>
+        </div>
+    </main>
+
+    <!-- TAB: RELATÓRIO -->
+    <main class="dashboard-relatorio tab-content" id="tab-relatorio">
+        <div class="relatorio-container">
+            <div id="relatorio-loading" class="relatorio-loading" style="display:none;">
+                <div class="loader"></div>
+                <p>Analisando fontes e gerando relatório...</p>
+                <span>Isso pode levar até 1 minuto.</span>
+            </div>
+            <div id="relatorio-content" class="relatorio-content">
+                <div class="relatorio-empty">
+                    📊 Gere uma escalação primeiro, depois clique em <strong>GERAR RELATÓRIO</strong> para receber a
+                    análise.
+                </div>
+            </div>
+
+            <!-- Slide Deck Download -->
+            <div id="slide-deck-section" class="slide-deck-section" style="display:none;">
+                <div class="slide-deck-header">
+                    <span>Apresentacao de Slides</span>
+                    <a id="slide-deck-download" href="#" download class="slide-deck-download-btn">
+                        Download Apresentacao
+                    </a>
+                </div>
+                <div id="slide-deck-preview" class="slide-deck-preview"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TAB: CONFRONTOS -->
+    <main class="dashboard-confrontos tab-content" id="tab-confrontos">
+        <div class="confrontos-container">
+            <div class="confrontos-header">
+                <h2 id="confrontos-title">CONFRONTOS DA RODADA</h2>
+                <button id="btn-confrontos" class="btn-confrontos">🔄 Buscar Confrontos</button>
+            </div>
+            <div id="confrontos-grid" class="confrontos-grid">
+                <div class="empty-msg">Selecione a rodada e clique em Buscar Confrontos.</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
